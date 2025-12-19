@@ -30,12 +30,8 @@ class MainPresenter(
         view?.openAddPatient()
     }
 
-    override fun onJsonTestClicked() {
-        view?.openJsonTest()
-        // если хочешь как у тебя: после перехода обновить title текстом из БД
-        loadPatients { patients ->
-            view?.showTitleText(patients.toString())
-        }
+    override fun onAccountClicked() {
+        view?.openAccount()
     }
 
     override fun onUpdateClicked() {

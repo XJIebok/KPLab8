@@ -12,7 +12,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
-import androidx.core.view.WindowCompat.enableEdgeToEdge
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -24,10 +23,12 @@ import com.example.kplab8.ui.AddPatient.AddPatientActivity
 import com.example.kplab8.ui.Constants
 import com.example.kplab8.ui.ShowPatient.ShowActivity
 import com.example.kplab8.ui.UpdatePatient.UpdateActivity
+import com.example.kplab8.ui.auth.account.AccountActivity
 import com.example.kplab8.ui.showConfirmationDialog
-
 import com.google.firebase.auth.FirebaseAuth
-import android.util.Log
+
+//import com.google.firebase.auth.FirebaseAuth
+//import android.util.Log
 
 class MainActivity : AppCompatActivity(), MainContract.View {
 
@@ -36,12 +37,17 @@ class MainActivity : AppCompatActivity(), MainContract.View {
     private lateinit var titleTv: TextView
     private lateinit var btnAdd: Button
     private lateinit var btnUpdate: Button
-    private lateinit var btnTest: Button
+    private lateinit var btnAccount: Button
     private lateinit var recycler: RecyclerView
 
     private lateinit var adapter: PatientRecyclerViewAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        if (FirebaseAuth.getInstance().currentUser == null) {
+            startActivity(Intent(this, com.example.kplab8.ui.auth.login.LoginActivity::class.java))
+            finish()
+            return
+        }
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
@@ -51,13 +57,13 @@ class MainActivity : AppCompatActivity(), MainContract.View {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        Log.d("AUTH_TEST", "currentUser = ${FirebaseAuth.getInstance().currentUser}")
+        //Log.d("AUTH_TEST", "currentUser = ${FirebaseAuth.getInstance().currentUser}")
 
         // UI refs
         titleTv = findViewById(R.id.test_txt)
         btnAdd = findViewById(R.id.btn_add)
         btnUpdate = findViewById(R.id.btn_update)
-        btnTest = findViewById(R.id.button_test)
+        btnAccount = findViewById(R.id.button_test)
         recycler = findViewById(R.id.recyclerview_patients)
 
         recycler.layoutManager = LinearLayoutManager(this)
@@ -80,7 +86,7 @@ class MainActivity : AppCompatActivity(), MainContract.View {
         titleTv.setOnClickListener { presenter.onTitleClicked(titleTv.text.toString()) }
         btnAdd.setOnClickListener { presenter.onAddClicked() }
         btnUpdate.setOnClickListener { presenter.onUpdateClicked() }
-        btnTest.setOnClickListener { presenter.onJsonTestClicked() }
+        btnAccount.setOnClickListener { presenter.onAccountClicked() }
     }
 
     override fun onDestroy() {
@@ -111,6 +117,10 @@ class MainActivity : AppCompatActivity(), MainContract.View {
 
     override fun openAddPatient() {
         startActivity(Intent(this, AddPatientActivity::class.java))
+    }
+
+    override fun openAccount() {
+        startActivity(Intent(this, AccountActivity::class.java))
     }
 
     override fun openJsonTest() {

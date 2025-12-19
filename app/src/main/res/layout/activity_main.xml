@@ -36,7 +36,7 @@
         android:id="@+id/button_test"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="хз"
+        android:text="o o\n 0"
         app:layout_constraintTop_toBottomOf="@+id/test_txt"
         app:layout_constraintEnd_toStartOf="@+id/btn_add"
         app:layout_constraintStart_toStartOf="parent"/>

@@ -13,6 +13,7 @@ interface MainContract {
 
         // UI-действия (навигация/диалоги) остаются во View:
         fun openAddPatient()
+        fun openAccount()
         fun openJsonTest()
         fun openViewPatient(patientId: Int)
         fun openEditPatient(patientId: Int)
@@ -27,7 +28,7 @@ interface MainContract {
 
         fun onScreenOpened()
         fun onAddClicked()
-        fun onJsonTestClicked()
+        fun onAccountClicked()
         fun onUpdateClicked()
         fun onTitleClicked(currentText: String)
 
