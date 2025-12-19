@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "949620940946",
+    "project_id": "patientsapp-a9aaa",
+    "storage_bucket": "patientsapp-a9aaa.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:949620940946:android:ba2b9905aab0ce9976864b",
+        "android_client_info": {
+          "package_name": "com.example.kplab8"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDvIZvSs_bJVOM0_md_uS-Qesohpqqx1To"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
